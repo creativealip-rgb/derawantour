@@ -187,39 +187,41 @@ const Navbar = () => {
                     </div>
                 </div>
 
-                {/* Mobile Menu */}
-                <div className={`mobile-menu ${isOpen ? 'active' : ''}`}>
-                    <div className="mobile-menu-content">
-                        {menuItems.map((item, index) => (
-                            <div key={index} className="mobile-nav-item">
-                                <button
-                                    className="mobile-nav-link"
-                                    onClick={() => setActiveDropdown(activeDropdown === index ? null : index)}
-                                >
-                                    {item.label}
-                                    <FiChevronDown className={`chevron ${activeDropdown === index ? 'active' : ''}`} />
-                                </button>
-                                <div className={`mobile-dropdown ${activeDropdown === index ? 'active' : ''}`}>
-                                    {item.children.map((category, catIndex) => (
-                                        <div key={catIndex} className="mobile-category">
-                                            <span className="mobile-category-title">{category.category}</span>
-                                            {category.items.map((subItem, subIndex) => (
-                                                <Link key={subIndex} to={subItem.path} className="mobile-sub-link">
-                                                    {subItem.label}
-                                                </Link>
-                                            ))}
-                                        </div>
-                                    ))}
-                                </div>
-                            </div>
-                        ))}
-                        <Link to="/reservasi" className="mobile-nav-link">Reservasi</Link>
-                        <Link to="/reservasi" className="btn btn-primary mobile-cta">
-                            Booking Sekarang
-                        </Link>
-                    </div>
-                </div>
             </nav>
+
+            {/* Mobile Menu */}
+            <div className={`mobile-menu ${isOpen ? 'active' : ''}`}>
+                <div className="mobile-menu-content">
+                    {menuItems.map((item, index) => (
+                        <div key={index} className="mobile-nav-item">
+                            <button
+                                className="mobile-nav-link"
+                                onClick={() => setActiveDropdown(activeDropdown === index ? null : index)}
+                            >
+                                {item.label}
+                                <FiChevronDown className={`chevron ${activeDropdown === index ? 'active' : ''}`} />
+                            </button>
+                            <div className={`mobile-dropdown ${activeDropdown === index ? 'active' : ''}`}>
+                                {item.children.map((category, catIndex) => (
+                                    <div key={catIndex} className="mobile-category">
+                                        <span className="mobile-category-title">{category.category}</span>
+                                        {category.items.map((subItem, subIndex) => (
+                                            <Link key={subIndex} to={subItem.path} className="mobile-sub-link">
+                                                {subItem.label}
+                                            </Link>
+                                        ))}
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+                    ))}
+                    <Link to="/reservasi" className="mobile-nav-link">Reservasi</Link>
+                    <Link to="/reservasi" className="btn btn-primary mobile-cta">
+                        Booking Sekarang
+                    </Link>
+                </div>
+            </div>
+
         </>
     );
 };
