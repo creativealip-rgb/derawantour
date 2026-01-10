@@ -6,7 +6,7 @@
     min-height: 100vh;
     display: flex;
     align-items: flex-start;
-    padding: 100px 0 60px;
+    padding: 20px 0 60px;
     overflow: hidden;
 }
 
@@ -33,7 +33,7 @@
 
 .hero-content {
     max-width: 800px;
-    padding-top: 20px;
+    padding-top: 10px;
 }
 
 .hero-badge {
@@ -370,15 +370,19 @@
 @media (max-width: 768px) {
     .hero {
         min-height: auto;
-        padding: 100px 0 60px;
+        padding: 10px 0 80px;
+    }
+
+    .hero-content {
+        padding-top: 5px;
     }
 
     .hero-stats {
-        gap: 20px;
+        gap: 16px;
     }
 
     .stat-item {
-        width: calc(50% - 10px);
+        width: calc(50% - 8px);
     }
 
     .services-grid {
